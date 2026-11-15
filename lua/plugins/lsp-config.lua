@@ -25,6 +25,15 @@ return {
       vim.lsp.config("ansiblels", {
         filetypes = { "ansible" },
       })
+      -- bashls advertises documentFormattingProvider but its formatter is a no-op.
+      -- Unclaim it so <leader>cf (vim.lsp.buf.format) can't delegate formatting to it
+      -- and silently skip the real shfmt (none-ls) source.
+      vim.lsp.config("bashls", {
+        on_init = function(client)
+          client.server_capabilities.documentFormattingProvider = false
+          client.server_capabilities.documentRangeFormattingProvider = false
+        end,
+      })
 
       require("mason-lspconfig").setup(opts)
     end,
