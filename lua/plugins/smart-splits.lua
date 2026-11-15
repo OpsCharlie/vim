@@ -1,9 +1,12 @@
 return {
   "mrjones2014/smart-splits.nvim",
-  -- Seamless navigation between nvim and tmux/kitty/wezterm panes
-  lazy = true,
-  event = "VeryLazy",
-  build = "./kitty/install-kittens.bash",
+  -- Seamless navigation between nvim and tmux panes.
+  -- Must load at startup: the tmux backend only marks the pane as running nvim
+  -- when it loads, and until then tmux swallows <C-hjkl>.
+  lazy = false,
+  dependencies = {
+    { "smart-splits-nvim/backend-tmux", main = "smart-splits-backend-tmux" },
+  },
   config = function()
     local smart_splits = require("smart-splits")
 
@@ -12,17 +15,9 @@ return {
       ignored_filetypes = { "NvimTree", "neo-tree", "DiffviewFiles" },
       -- Ignored buffer types (only while determining if cursor is at edge)
       ignored_buftypes = { "nofile", "quickfix", "prompt" },
-      -- Default amount for resize commands
-      default_amount = 3,
-      -- whether to wrap to opposite side when cursor is at edge
-      -- Note: "wrap" not supported by Kitty, use "stop" or "split"
-      at_edge = "stop",
-      -- Multiplexer integration - auto-detects tmux, kitty, wezterm
-      multiplexer_integration = nil, -- auto-detect
-      -- Disable multiplexer navigation when zoomed (tmux)
-      disable_multiplexer_nav_when_zoomed = true,
-      -- Supply a kitty remote control password if needed
-      kitty_password = nil,
+      resize = { amount = 3 },
+      move = { at_edge = "stop" },
+      mux = { backend = "smart-splits-backend-tmux" },
     })
 
     -- Navigation keymaps
@@ -30,7 +25,6 @@ return {
     vim.keymap.set("n", "<C-j>", smart_splits.move_cursor_down, { desc = "Move to lower pane" })
     vim.keymap.set("n", "<C-k>", smart_splits.move_cursor_up, { desc = "Move to upper pane" })
     vim.keymap.set("n", "<C-l>", smart_splits.move_cursor_right, { desc = "Move to right pane" })
-    vim.keymap.set("n", "<C-\\>", smart_splits.move_cursor_previous, { desc = "Move to previous pane" })
 
     -- Resizing keymaps
     vim.keymap.set("n", "<A-h>", smart_splits.resize_left, { desc = "Resize left" })
