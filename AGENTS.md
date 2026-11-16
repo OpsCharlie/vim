@@ -12,7 +12,7 @@ init.lua                  # Entrypoint — bootstraps lazy.nvim, loads config.op
 │   ├── neovide.lua       # Neovide scaling keys (conditional on g:neovide)
 │   └── usercmd.lua       # :PrettyPrintJSON, :SudoWrite, :LazyGit, etc.
 ├── lua/plugins.lua       # Stub — intentionally empty, DO NOT populate
-├── lua/plugins/*.lua     # 36 files, each returns a lazy.nvim spec (auto-discovered)
+├── lua/plugins/*.lua     # 33 files, each returns a lazy.nvim spec (auto-discovered)
 ├── lua/config/
 │   ├── mason/init.lua    # ensure_installed list for mason-tool-installer.nvim
 │   ├── snacks/*.lua      # Per-module Snacks.nvim options (bigfile, picker, indent, etc.)
@@ -253,20 +253,20 @@ This is a pure Neovim configuration repository. There are no tests, no linters, 
 | `<leader>ff` | Find Files | Snacks picker |
 | `<leader>fb` | Buffers | Snacks picker |
 | `<leader>fg` | Git files | Snacks picker |
-| `<leader>fm` | Mason packages | Snacks picker |
-| `<leader>fs` | Snacks picker sources | Snacks picker |
+| `<leader>fm` | Marks | Snacks picker |
+| `<leader>fs` | LSP symbols | Snacks picker |
 | `<leader>fB` | Bookmarks | Snacks picker (custom bookmarks source) |
-| `<leader>fd` | Diagnostics | Snacks picker |
+| `<leader>fd` | Buffer diagnostics | Snacks picker |
 | `<leader>/` | Grep | Snacks picker |
-| `<leader>gf` | Git log file | Snacks picker |
+| `<leader>gf` | Grep current dir | Snacks picker |
 | `<leader>gl` | Git log | Snacks picker |
-| `<leader>gL` | Git log line | Snacks picker |
+| `<leader>gL` | Git blame line | Snacks picker |
 | `<leader>gs` | Git status | Snacks picker |
 | `<leader>gS` | Git stash | Snacks picker |
-| `<leader>gb` | Git branches | Snacks picker |
-| `<leader>gB` | Git branches | Snacks picker |
+| `<leader>gb` | Git blame | Snacks picker |
+| `<leader>gB` | Git browse (GitHub) | Snacks gitbrowse |
 | `<leader>lg` | Lazygit | Snacks lazygit |
-| `<leader>gg` | Lazygit cwd | Snacks picker |
+| `<leader>gg` | Git grep | Snacks picker |
 | `<leader>ba` | Add bookmark | Bookmark module |
 | `<leader>sr` | Restore session | persistence.nvim |
 | `<leader>sS` | Select session | persistence.nvim |
@@ -291,6 +291,7 @@ This is a pure Neovim configuration repository. There are no tests, no linters, 
 | `<leader>gk` | Prev git hunk | gitsigns |
 | `<leader>gD` | Git diff | gitsigns |
 | `<leader>gq` | Git quickfix list | gitsigns |
+| `<leader>gQ` | Git quickfix list (all) | gitsigns |
 | `<leader>ga` | Stage hunk | gitsigns |
 | `<leader>gA` | Stage buffer | gitsigns |
 | `<leader>gp` | Preview hunk | gitsigns |
@@ -304,14 +305,21 @@ This is a pure Neovim configuration repository. There are no tests, no linters, 
 | `<leader>tn` | Toggle numbers | vim option |
 | `<leader>tH` | Toggle hardtime | hardtime.nvim |
 | `<leader>tc` | CopilotChat toggle | CopilotChat |
-| `<leader>gc` | CopilotChat | CopilotChat |
+| `<leader>gc` | Commit message | CopilotChat |
 | `<leader>cp` | CopilotChat prompts | CopilotChat |
 | `<leader>cq` | CopilotChat quick | CopilotChat |
 | `<leader>mo` | Update markdown TOC | vim-markdown-toc |
-| `<leader>?` | Show keymaps | which-key |
+| `<leader>?` | Buffer-local keymaps | which-key |
+| `<leader><leader>` | Find keymaps | Snacks picker |
+| `<leader>:` | Command history | Snacks picker |
 | `<leader>tw` | Toggle wrap | Snacks toggle |
 | `<leader>tt` | Toggle terminal | Snacks terminal |
-| `<leader>tW` | Toggle word wrap | Snacks toggle |
+| `<leader>tW` | Toggle LSP word highlights | Snacks words |
+| `<leader>tT` | Toggle treesitter | Snacks toggle |
+| `<leader>tb` | Toggle dark background | Snacks toggle |
+| `<leader>tC` | Toggle conceallevel | Snacks toggle |
+| `<leader>th` | Toggle inlay hints | Snacks toggle |
+| `<leader>tm` | Toggle table mode | vim-table-mode |
 | `<C-w>z` | Toggle zoom | Snacks zen |
 
 ### Navigation & editing
@@ -327,15 +335,17 @@ This is a pure Neovim configuration repository. There are no tests, no linters, 
 | `<leader><leader>h/j/k/l` | Swap windows (smart-splits) |
 | `K` | LSP hover (ansible: ansible-doc) |
 | `gd` | LSP goto definition (Snacks picker) |
-| `gr` | LSP references (Snacks picker) |
+| `gR` | LSP references (Snacks picker) |
 | `gD` | LSP declaration (Snacks picker) |
 | `gI` | LSP implementation (Snacks picker) |
 | `gy` | LSP type definition (Snacks picker) |
-| `<C-e>` | Toggle comment line | Comment.nvim |
+| `<C-e>` | Toggle comment line (native) |
 | `<ESC><ESC>` | Clear search highlight |
 | `<CR>` (normal) | New line below |
 | `<SPACE>` (normal) | Insert space |
-| `n`/`N` | Center search result (`nzz`/`Nzz`) |
+| `n`/`N` | Center search result + lens (hlslens) |
+| `<M-n>` | Jump to Snacks Explorer |
+| `gp` | Reselect last pasted/changed text |
 
 ### Which-key groups
 
@@ -346,6 +356,9 @@ This is a pure Neovim configuration repository. There are no tests, no linters, 
 | `<leader>g` | Git/Grep |
 | `<leader>d` | Debug (DAP) |
 | `<leader>o` | OpenCode |
+| `<leader>f` | Find |
+| `<leader>s` | Session/Scratch |
+| `<leader>b` | Buffer/Bookmark |
 
 ## User Commands
 
