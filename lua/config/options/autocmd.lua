@@ -78,33 +78,62 @@ autocmd("FileType", {
   end,
 })
 
+vim.diagnostic.config({
+  virtual_lines = {
+    current_line = true
+  },
+  virtual_text = false,
+  underline = true,
+  update_in_insert = false,
+  severity_sort = true,
+  float = {
+    header = "",
+    border = "rounded",
+    source = true,
+    focusable = true,
+  },
+  signs = {
+    text = {
+      [vim.diagnostic.severity.ERROR] = "󰅚 ",
+      [vim.diagnostic.severity.WARN] = "󰀪 ",
+      [vim.diagnostic.severity.INFO] = "󰋽 ",
+      [vim.diagnostic.severity.HINT] = "󰌶 ",
+    },
+  },
+})
+
+vim.keymap.set("n", "<leader>D", function()
+  local state = vim.g._diagnostic_toggle_state or 1
+  -- 1: virtual lines, 2: float, 3: disabled
+  if state == 1 then
+    -- Show float for current line
+    autocmd({ "CursorHold", "CursorHoldI" }, {
+      group = augroup('diagnostic_float'),
+      callback = function()
+        vim.diagnostic.open_float(nil, { focus = false, scope = "line" })
+      end,
+    }
+    )
+    vim.diagnostic.config({ virtual_lines = false })
+    vim.g._diagnostic_toggle_state = 2
+    vim.notify("Diagnostic float enabled", vim.log.levels.INFO, { render = "minimal", title = "Diagnostic" })
+  elseif state == 2 then
+    -- Disable diagnostics
+    vim.diagnostic.config({ virtual_lines = false })
+    vim.g._diagnostic_toggle_state = 3
+    vim.api.nvim_clear_autocmds({ group = 'diagnostic_float' })
+    vim.notify("Diagnostic disabled", vim.log.levels.INFO, { render = "minimal", title = "Diagnostic" })
+  else
+    -- Enable virtual lines for current line
+    vim.diagnostic.config({ virtual_lines = { current_line = true } })
+    vim.g._diagnostic_toggle_state = 1
+    vim.notify("Diagnostic Virtual lines", vim.log.levels.INFO, { render = "minimal", title = "Diagnostic" })
+  end
+end, { desc = "Diagnostic Display Toggle" })
+
 autocmd("LspAttach", {
   group = augroup('lsp_attach'),
   callback = function(event)
-    vim.diagnostic.config({
-      virtual_lines = {
-        current_line = true
-      },
-      virtual_text = false,
-      underline = true,
-      update_in_insert = false,
-      severity_sort = true,
-      float = {
-        header = "",
-        border = "rounded",
-        source = true,
-        focusable = true,
-      },
-      signs = {
-        text = {
-          [vim.diagnostic.severity.ERROR] = "󰅚 ",
-          [vim.diagnostic.severity.WARN] = "󰀪 ",
-          [vim.diagnostic.severity.INFO] = "󰋽 ",
-          [vim.diagnostic.severity.HINT] = "󰌶 ",
-        },
-      },
-    })
-
     local buf = event.buf
     -- ansible.lua sets its own buffer-local K (ansible-doc) and <leader>ca
     -- (ansible-lint) for ansible buffers; don't clobber them here.
@@ -114,34 +143,6 @@ autocmd("LspAttach", {
     end
     vim.keymap.set("n", "<leader>r", vim.lsp.buf.rename, { buffer = buf, desc = "LSP Rename All References" })
     vim.keymap.set("n", "<leader>cf", vim.lsp.buf.format, { buffer = buf, desc = "Format File LSP" })
-    vim.keymap.set("n", "<leader>D", function()
-      local state = vim.g._diagnostic_toggle_state or 1
-      -- 1: virtual lines, 2: float, 3: disabled
-      if state == 1 then
-        -- Show float for current line
-        autocmd({ "CursorHold", "CursorHoldI" }, {
-          group = augroup('diagnostic_float'),
-          callback = function()
-            vim.diagnostic.open_float(nil, { focus = false, scope = "line" })
-          end,
-        }
-        )
-        vim.diagnostic.config({ virtual_lines = false })
-        vim.g._diagnostic_toggle_state = 2
-        vim.notify("Diagnostic float enabled", vim.log.levels.INFO, { render = "minimal", title = "Diagnostic" })
-      elseif state == 2 then
-        -- Disable diagnostics
-        vim.diagnostic.config({ virtual_lines = false })
-        vim.g._diagnostic_toggle_state = 3
-        vim.api.nvim_clear_autocmds({ group = 'diagnostic_float' })
-        vim.notify("Diagnostic disabled", vim.log.levels.INFO, { render = "minimal", title = "Diagnostic" })
-      else
-        -- Enable virtual lines for current line
-        vim.diagnostic.config({ virtual_lines = { current_line = true } })
-        vim.g._diagnostic_toggle_state = 1
-        vim.notify("Diagnostic Virtual lines", vim.log.levels.INFO, { render = "minimal", title = "Diagnostic" })
-      end
-    end, { desc = "Diagnostic Display Toggle" })
   end,
 })
 
