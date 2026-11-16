@@ -149,7 +149,7 @@ ansible-language-server, bash-language-server, docker-compose-language-service, 
 ### Formatting (conform.nvim)
 
 [conform.nvim](https://github.com/stevearc/conform.nvim) formats on demand via `<leader>cf` (no format-on-save), falling back to LSP formatting when no formatter is configured for the filetype. Config: `lua/config/conform/init.lua`.
-- black (python), shellharden → shfmt `-i 4 -ci` (sh), gofmt (go), mbake (make, custom formatter), prettier (js/ts/css/html/json/yaml/markdown/…)
+- black (python), shellharden → shfmt `-i 4 -ci` (sh), gofmt (go), mbake (make, custom formatter), prettier (js/ts/css/html/json/yaml/ansible/markdown/…)
 
 ### Linting (nvim-lint)
 
