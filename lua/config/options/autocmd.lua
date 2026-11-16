@@ -131,7 +131,6 @@ autocmd("LspAttach", {
       vim.keymap.set("n", "<leader>ca", vim.lsp.buf.code_action, { buffer = buf, desc = "Action LSP" })
     end
     vim.keymap.set("n", "<leader>r", vim.lsp.buf.rename, { buffer = buf, desc = "LSP Rename All References" })
-    vim.keymap.set("n", "<leader>cf", vim.lsp.buf.format, { buffer = buf, desc = "Format File LSP" })
   end,
 })
 
