@@ -23,10 +23,6 @@ return {
     vim.api.nvim_set_option_value('cursorline', false, { win = 0 })
     vim.api.nvim_set_option_value('colorcolumn', '', { win = 0 })
 
-
-    -- Optionally disable syntax highlighting if desired:
-    -- vim.bo[ctx.buf].syntax = "off"
-
     vim.schedule(function()
       if vim.api.nvim_buf_is_valid(ctx.buf) then
         vim.bo[ctx.buf].syntax = "off"

@@ -26,17 +26,6 @@ autocmd({ 'BufNewFile', 'BufReadPre' }, {
 })
 
 
--- open snacks explorer on startup if no files are opened
--- autocmd("VimEnter", {
---   group = augroup('open_snacks_explorer'),
---   callback = function()
---     if vim.fn.argc() == 0 then
---       require("snacks").explorer()
---     end
---   end,
--- })
-
-
 -- detect filetype if not set
 autocmd("BufReadPost", {
   callback = function()

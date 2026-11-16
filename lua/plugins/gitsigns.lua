@@ -12,12 +12,6 @@ return {
     { "<leader>ga", mode = "n", "<cmd>Gitsigns stage_hunk<CR>",                    desc = "Git Add Hunk" },
     { "<leader>gA", mode = "n", "<cmd>Gitsigns stage_buffer<CR>",                  desc = "Git Add Buffer" },
     { "<leader>gp", mode = "n", "<cmd>Gitsigns preview_hunk<CR>",                  desc = "Git Preview hunk" },
-    -- { "dp", mode = "n", "<cmd>diffput<CR>",                                        desc = "Diff put" },
-    -- { "do", mode = "n", "<cmd>diffobtain<CR>",                                     desc = "Diff obtain" },
-    --   { "<leader>gu", mode = "n", "<cmd>Gitsigns undo_stage_hunk<CR>", desc = "Git Undo Stage Hunk" },
-    --   { "<leader>gr", mode = "n", "<cmd>Gitsigns reset_hunk<CR>",      desc = "Git Reset Hunk" },
-    --   { "<leader>gR", mode = "n", "<cmd>Gitsigns reset_buffer<CR>",    desc = "Git Reset buffer" },
-    --   { "<leader>gb", mode = "n", "<cmd>Gitsigns blame_line<CR>",      desc = "Git Blame line" },
   },
   config = function()
     require("gitsigns").setup({
