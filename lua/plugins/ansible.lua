@@ -7,21 +7,23 @@ return {
     require('ansible').setup()
     vim.g.ansible_unindent_after_newline = 1
     vim.g.ansible_extra_keywords_highlight = 1
-    vim.opt.colorcolumn = "120"
-    vim.keymap.set({ "n", "i" }, "<leader>n", function()
-      local filename = vim.fn.expand("%:t:r")                  -- Get current buffer's filename
-      vim.api.nvim_put({ filename .. " | " }, "c", true, true) -- Insert at cursor
-    end, { desc = "Add name prefix", silent = true })
-    vim.keymap.set("n", "<leader>N", function()
-      local filename = vim.fn.expand("%:t:r")
-      vim.cmd("silent! %s/- name: /- name: " .. filename .. " | /g")
-    end, { desc = "Add buffer name prefix", silent = true })
-    vim.keymap.set("n", "<leader>a", "wbiansible.builtin.<ESC>",
-      { desc = "Add FQCN for builtin module", silent = true })
-    -- Set 'K' and 'ca' mappings for every ansible buffer using autocmd
+    -- Set buffer-local options and mappings for every ansible buffer using autocmd
     vim.api.nvim_create_autocmd("FileType", {
+      group = vim.api.nvim_create_augroup("ansible_buffer", { clear = true }),
       pattern = "ansible",
       callback = function(ev)
+        vim.opt_local.colorcolumn = "120"
+        vim.keymap.set({ "n", "i" }, "<leader>n", function()
+          local filename = vim.fn.expand("%:t:r")                  -- Get current buffer's filename
+          vim.api.nvim_put({ filename .. " | " }, "c", true, true) -- Insert at cursor
+        end, { desc = "Add name prefix", silent = true, buffer = ev.buf })
+        vim.keymap.set("n", "<leader>N", function()
+          local filename = vim.fn.expand("%:t:r")
+          vim.cmd("silent! %s/- name: /- name: " .. filename .. " | /g")
+        end, { desc = "Add buffer name prefix", silent = true, buffer = ev.buf })
+        vim.keymap.set("n", "<leader>a", "wbiansible.builtin.<ESC>",
+          { desc = "Add FQCN for builtin module", silent = true, buffer = ev.buf })
+
         -- make 'gf' work from include_tasks
         local function find_tasks_dir(filepath)
           local dir = vim.fn.fnamemodify(filepath, ':h')
