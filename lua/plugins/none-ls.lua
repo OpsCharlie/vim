@@ -76,8 +76,6 @@ return {
 
       -- Go
       diagnostics.golangci_lint.with({
-        command = "golangci-lint",
-        args = { "run", "--out-format", "json", "--path-prefix", "$ROOT" },
         timeout = 5000,
       }),
       diagnostics.djlint,
