@@ -84,8 +84,13 @@ return {
   },
   init = function()
     vim.o.autochdir = false
-    vim.api.nvim_set_hl(0, "SnacksIndent", { fg = "#3a3a3a", nocombine = true })
-    vim.api.nvim_set_hl(0, "SnacksIndentScope", { fg = "#5b595f", nocombine = true })
+    vim.api.nvim_create_autocmd("ColorScheme", {
+      group = vim.api.nvim_create_augroup("snacks_indent_hl", { clear = true }),
+      callback = function()
+        vim.api.nvim_set_hl(0, "SnacksIndent", { fg = "#3a3a3a", nocombine = true })
+        vim.api.nvim_set_hl(0, "SnacksIndentScope", { fg = "#5b595f", nocombine = true })
+      end,
+    })
     vim.api.nvim_create_user_command("Picker", function(opts)
       local args = opts.args
       if args and args ~= "" then
