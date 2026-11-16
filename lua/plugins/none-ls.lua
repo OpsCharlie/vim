@@ -4,9 +4,6 @@ return {
   lazy = true,
   event = { "BufReadPost", "BufNewFile" },
   config = function()
-    local max_size = vim.g.bigfile_size_limit
-    local size = vim.fn.getfsize(vim.fn.expand("%"))
-
     local null_ls = require("null-ls")
     local formatting = null_ls.builtins.formatting
     local diagnostics = null_ls.builtins.diagnostics
@@ -92,12 +89,11 @@ return {
       }),
     }
 
-    if size > max_size then
-      sources = {} -- Disable all null-ls sources
-    end
-
     null_ls.setup({
       sources = sources,
+      should_attach = function(bufnr)
+        return vim.fn.getfsize(vim.api.nvim_buf_get_name(bufnr)) <= vim.g.bigfile_size_limit
+      end,
     })
   end,
 }
