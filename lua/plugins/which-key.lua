@@ -14,12 +14,6 @@ return {
   config = function()
     require("which-key").setup({
       preset = "modern",
-      -- window = {
-      --   border = "single",      -- none, single, double, shadow
-      --   position = "bottom",  -- bottom, top
-      --   margin = { 1, 0, 1, 0 }, -- extra window margin [top, right, bottom, left]
-      --   padding = { 2, 2, 2, 2 }, -- extra window padding [top, right, bottom, left]
-      -- },
     })
 
     local wk = require("which-key")
@@ -29,6 +23,9 @@ return {
       { "<leader>g", group = "Git/Grep" },
       { "<leader>d", group = "Dap" },
       { "<leader>o", group = "Opencode" },
+      { "<leader>f", group = "Find" },
+      { "<leader>s", group = "Session/Scratch" },
+      { "<leader>b", group = "Buffer/Bookmark" },
     })
   end,
 }

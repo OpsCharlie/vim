@@ -65,7 +65,7 @@ return {
     -- LSP
     { "gd",         function() Snacks.picker.lsp_definitions() end,      desc = "Goto Definition LSP" },
     { "gD",         function() Snacks.picker.lsp_declarations() end,     desc = "Goto Declaration LSP" },
-    { "gr",         function() Snacks.picker.lsp_references() end,       nowait = true,                      desc = "References LSP" },
+    { "gR",         function() Snacks.picker.lsp_references() end,       nowait = true,                      desc = "References LSP" },
     { "gI",         function() Snacks.picker.lsp_implementations() end,  desc = "Goto Implementation LSP" },
     { "gy",         function() Snacks.picker.lsp_type_definitions() end, desc = "Goto T[y]pe Definition LSP" },
     -- Scratch
