@@ -14,10 +14,6 @@ return {
 
     vim.b.minianimate_disable = true
 
-    -- Disable swapfile, undo file, backups globally or buffer local
-    vim.o.backup = false
-    vim.o.writebackup = false
-
     -- Window-local options optimization
     vim.api.nvim_set_option_value('foldmethod', 'manual', { win = 0 })
     vim.api.nvim_set_option_value('statuscolumn', '', { win = 0 })

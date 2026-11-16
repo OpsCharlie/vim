@@ -14,15 +14,13 @@ autocmd("FileType", {
 })
 
 
--- disable swap/undo/backup files in temp directories or shm
+-- disable swap/undo files in temp directories or shm
 autocmd({ 'BufNewFile', 'BufReadPre' }, {
   group = augroup('disable_undo_swap_backup'),
   pattern = { '/tmp/*', '*.tmp', 'COMMIT_EDITMSG', 'MERGE_MSG' },
   callback = function()
     vim.opt_local.undofile = false
     vim.opt_local.swapfile = false
-    vim.opt_global.backup = false
-    vim.opt_global.writebackup = false
     vim.notify("Swap and undo disabled", vim.log.levels.INFO, { title = "Temp File" })
   end,
 })
