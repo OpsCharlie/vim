@@ -12,8 +12,8 @@ return {
         require("nvim-treesitter").install(require("config.treesitter").parsers)
       end, 0)
 
-      -- Treesitter indent is no longer a setup() option; per the plugin README
-      -- it must be enabled per filetype. get_lang() echoes unknown filetypes
+      -- Treesitter highlight and indent are no longer setup() options; per the
+      -- plugin README they must be enabled per filetype. get_lang() echoes unknown filetypes
       -- back unchanged, so gate on the parser actually loading. Files over
       -- g.bigfile_size_limit are relabelled filetype=bigfile by snacks, which
       -- has no parser, so they are skipped here.
@@ -24,6 +24,7 @@ return {
           if not (lang and vim.treesitter.get_parser(args.buf, lang)) then
             return
           end
+          vim.treesitter.start(args.buf, lang)
           vim.bo[args.buf].indentexpr = "v:lua.require'nvim-treesitter'.indentexpr()"
           vim.b[args.buf].undo_ftplugin = (vim.b[args.buf].undo_ftplugin or "") .. "\nsetlocal indentexpr<"
         end,
