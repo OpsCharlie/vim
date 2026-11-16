@@ -1,5 +1,6 @@
 return {
   "mfussenegger/nvim-lint",
+  -- An asynchronous linter plugin
   event = { "BufReadPost", "BufNewFile", "BufWritePost" },
   config = function()
     local lint = require("lint")

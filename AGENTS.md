@@ -12,9 +12,11 @@ init.lua                  # Entrypoint — bootstraps lazy.nvim, loads config.op
 │   ├── neovide.lua       # Neovide scaling keys (conditional on g:neovide)
 │   └── usercmd.lua       # :PrettyPrintJSON, :SudoWrite, :LazyGit, etc.
 ├── lua/plugins.lua       # Stub — intentionally empty, DO NOT populate
-├── lua/plugins/*.lua     # 33 files, each returns a lazy.nvim spec (auto-discovered)
+├── lua/plugins/*.lua     # 34 files, each returns a lazy.nvim spec (auto-discovered)
 ├── lua/config/
 │   ├── mason/init.lua    # ensure_installed list for mason-tool-installer.nvim
+│   ├── conform/init.lua  # conform.nvim formatters_by_ft + custom formatters
+│   ├── lint/init.lua     # nvim-lint linters_by_ft + linters run on every buffer
 │   ├── snacks/*.lua      # Per-module Snacks.nvim options (bigfile, picker, indent, etc.)
 │   ├── dap/*.lua         # DAP adapter configs (go, python, sh)
 │   ├── treesitter/init.lua # Parser list, highlight/indent enable
@@ -42,12 +44,12 @@ Every `.lua` file under `lua/plugins/` is auto-discovered — each must return a
 | `event = { "BufReadPre", "BufNewFile" }` | gitsigns, persistence |
 | `event = "VeryLazy"` | Non-critical UI (which-key opts) |
 | `event = "BufReadPost"` | nvim-ufo, vim-matchup |
-| `event = { "BufReadPost", "BufNewFile" }` | fidget, hardtime, none-ls |
+| `event = { "BufReadPost", "BufNewFile" }` | fidget, hardtime, nvim-lint |
 | `cmd = { "Mason", "MasonInstall" }` | mason.nvim, mason-tool-installer |
 | `ft = "ansible"` | ansible-vim |
 | `ft = { "json" }` | vim-jsonpath |
 | `ft = { "markdown" }` | render-markdown, vim-table-mode, markdown-preview |
-| `keys = { ... }` | Key-triggered lazy-loading (dap, gitsigns hunk nav, opencode, trouble, outline) |
+| `keys = { ... }` | Key-triggered lazy-loading (dap, gitsigns hunk nav, opencode, trouble, outline, conform) |
 | `dependencies = { ... }` | Explicit dependency loading |
 
 ### Spec fields used
@@ -144,14 +146,18 @@ ansible-language-server, bash-language-server, docker-compose-language-service, 
 | `lsp/lua_ls.lua` | lua_ls | `runtime = "LuaJIT"`, globals `vim`/`require`, workspace library |
 | `lsp/powershell_es.lua` | powershell_es | `filetypes = { "ps1", "psm1", "psd1" }`, `bundle_path`, OTBS formatting |
 
-### Formatters & linters (none-ls)
+### Formatting (conform.nvim)
 
-[null-ls (none-ls)](https://github.com/nvimtools/none-ls.nvim) provides diagnostics and formatting:
-- **Format**: black, prettier, shfmt (-i 4 -ci), shellharden, gofmt
-- **Diagnostics**: pylint, markdownlint, golangci-lint, djlint, codespell
-- **Completion**: spell
+[conform.nvim](https://github.com/stevearc/conform.nvim) formats on demand via `<leader>cf` (no format-on-save), falling back to LSP formatting when no formatter is configured for the filetype. Config: `lua/config/conform/init.lua`.
+- black (python), shellharden → shfmt `-i 4 -ci` (sh), gofmt (go), mbake (make, custom formatter), prettier (js/ts/css/html/json/yaml/markdown/…)
 
-Not attached to buffers larger than `g:bigfile_size_limit` (checked per buffer via `should_attach`).
+### Linting (nvim-lint)
+
+[nvim-lint](https://github.com/mfussenegger/nvim-lint) runs on `BufReadPost`, `BufWritePost` and `InsertLeave`. Config: `lua/config/lint/init.lua`.
+- pylint (python), markdownlint `-c ~/.config/markdownlint.yaml` (markdown), golangcilint (go), djlint (htmldjango/jinja.html/django), mbake (make)
+- codespell `--builtin clear,rare,code` on every buffer
+
+Skipped for buffers larger than `g:bigfile_size_limit`.
 
 ### Treesitter parsers
 
@@ -297,7 +303,7 @@ This is a pure Neovim configuration repository. There are no tests, no linters, 
 | `<leader>gp` | Preview hunk | gitsigns |
 | `<leader>r` | LSP rename | lsp |
 | `<leader>ca` | LSP code action / ansible-lint | lsp |
-| `<leader>cf` | LSP format | lsp |
+| `<leader>cf` | Format file (LSP fallback) | conform.nvim |
 | `<leader>D` | Toggle diagnostic display | lsp |
 | `<leader>to` | Toggle opencode | opencode |
 | `<leader>o/` | Quick chat | opencode |
@@ -383,5 +389,5 @@ Files > 10 MiB (`g:bigfile_size_limit`) trigger automatic performance optimizati
 - Disables matchparen, minianimate, swap/undo
 - Sets foldmethod=manual, disables statuscolumn, conceallevel, numbers, cursorline, colorcolumn
 - Detaches all LSP clients, sets syntax=off
-- none-ls does not attach
+- nvim-lint skips the buffer
 - Treesitter highlight disabled for files > 10 MiB

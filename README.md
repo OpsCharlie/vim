@@ -141,7 +141,7 @@ tree-sitter-cli
 | `<leader>bd`       | n              | Buffer Delete (and file if scratch)        |
 | `<leader>ca`       | n              | Code Action LSP                            |
 | `<leader>ca`       | n,ft=ansible   | Ansible lint fix                           |
-| `<leader>cf`       | n              | Code Format File LSP                       |
+| `<leader>cf`       | n              | Format File (conform, LSP fallback)        |
 | `<leader>cp`       | n,v            | Prompt Actions (CopilotChat)               |
 | `<leader>cq`       | n,v            | Quick Chat (CopilotChat)                   |
 | `<leader>dC`       | n              | Run to Cursor (DAP)                        |
