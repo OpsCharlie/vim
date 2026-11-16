@@ -25,12 +25,17 @@ get_latest_version() {
 
 download_nvim() {
     local version="$1"
-    if ! curl -# -L "https://github.com/neovim/neovim/releases/latest/download/nvim-linux-${ARCH}.appimage" -o "$BIN_DIR/nvim-${version}.appimage"; then
+    local target="$BIN_DIR/nvim-${version}.appimage"
+    local tmp
+    tmp=$(mktemp "$BIN_DIR/.nvim-download.XXXXXX")
+    if ! curl -# -fL "https://github.com/neovim/neovim/releases/latest/download/nvim-linux-${ARCH}.appimage" -o "$tmp"; then
+        rm -f "$tmp"
         echo "Download failed"
         exit 1
     fi
-    chmod +x "$BIN_DIR/nvim-${version}.appimage"
-    ln -sf "$BIN_DIR/nvim-${version}.appimage" "$BIN_DIR/nvim"
+    chmod +x "$tmp"
+    mv "$tmp" "$target"
+    ln -sf "$target" "$BIN_DIR/nvim"
 }
 
 config() {
