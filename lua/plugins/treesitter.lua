@@ -25,6 +25,10 @@ return {
             return
           end
           vim.treesitter.start(args.buf, lang)
+          -- ansible-vim's GetAnsibleIndent handles list items that treesitter's yaml indent gets wrong
+          if args.match == "ansible" then
+            return
+          end
           vim.bo[args.buf].indentexpr = "v:lua.require'nvim-treesitter'.indentexpr()"
           vim.b[args.buf].undo_ftplugin = (vim.b[args.buf].undo_ftplugin or "") .. "\nsetlocal indentexpr<"
         end,
