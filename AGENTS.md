@@ -151,13 +151,13 @@ ansible-language-server, bash-language-server, docker-compose-language-service, 
 - **Diagnostics**: pylint, markdownlint, golangci-lint, djlint, codespell
 - **Completion**: spell
 
-Disabled for files > 10 MiB.
+Not attached to buffers larger than `g:bigfile_size_limit` (checked per buffer via `should_attach`).
 
 ### Treesitter parsers
 
 bash, desktop, go, json, lua, markdown, markdown_inline, php, powershell, python, regex, yaml, diff, dockerfile, git_config, gitcommit, gitignore, jinja, jinja_inline, terraform, vim, vimdoc.
 
-Highlight and indent enabled. Custom query at `queries/jinja2/context.scm` adds `@context` captures for Jinja2 folding.
+Highlight and indent are enabled by a `FileType` autocmd in `lua/plugins/treesitter.lua` (`vim.treesitter.start` + `indentexpr`; nvim-treesitter main has no `highlight` setup option). Custom query at `queries/jinja2/context.scm` adds `@context` captures for Jinja2 folding.
 
 ## Debugging: nvim-dap
 
@@ -367,8 +367,8 @@ This is a pure Neovim configuration repository. There are no tests, no linters, 
 ## Big File Handling
 
 Files > 10 MiB (`g:bigfile_size_limit`) trigger automatic performance optimizations:
-- Disables matchparen, minianimate, backup/swap/undo
+- Disables matchparen, minianimate, swap/undo
 - Sets foldmethod=manual, disables statuscolumn, conceallevel, numbers, cursorline, colorcolumn
 - Detaches all LSP clients, sets syntax=off
-- Disables none-ls formatting/diagnostics
+- none-ls does not attach
 - Treesitter highlight disabled for files > 10 MiB
