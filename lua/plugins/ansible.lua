@@ -26,6 +26,9 @@ return {
 
         -- make 'gf' work from include_tasks
         local function find_tasks_dir(filepath)
+          if filepath == '' then
+            return nil
+          end
           local dir = vim.fn.fnamemodify(filepath, ':h')
           while dir ~= '/' do
             if vim.fn.isdirectory(dir .. '/tasks') == 1 then
