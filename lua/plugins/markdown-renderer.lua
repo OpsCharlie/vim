@@ -2,7 +2,9 @@ return {
   {
     "MeanderingProgrammer/render-markdown.nvim",
     -- Plugin to improve viewing Markdown files in Neovim
+    -- Disabled: scaled_markdown now handles copilot-chat/opencode_output buffers.
     lazy = true,
+    enabled = false,
     ft = { 'markdown', 'copilot-chat', 'opencode_output' },
     dependencies = { "nvim-treesitter/nvim-treesitter", "nvim-tree/nvim-web-devicons" },
     ---@module 'render-markdown'
